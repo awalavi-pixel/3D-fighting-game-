@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBSTRIKE Ω — Tactical Combat Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="container">
+  <canvas id="c"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="crosshair"><div class="ch-h"></div><div class="ch-v"></div></div>
+    <div id="hit-marker"></div>
+
+    <div id="top-bar">
+      <div class="stat-block">
+        <div class="stat-label">SCORE</div>
+        <div class="stat-val" id="score">0</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">KILLS</div>
+        <div class="stat-val" id="kills">0</div>
+      </div>
+      <div class="stat-block center-stat">
+        <div class="stat-label">WAVE</div>
+        <div class="stat-val" id="wave">1</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">ENEMIES</div>
+        <div class="stat-val" id="enemies">0</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">TIME</div>
+        <div class="stat-val" id="timer">0:00</div>
+      </div>
+    </div>
+
+    <div id="bottom-bar">
+      <div id="health-wrap">
+        <div id="hp-label">HP</div>
+        <div id="hp-track"><div id="hp-bar"></div></div>
+        <div id="hp-val">100</div>
+        <div id="armor-track"><div id="armor-bar"></div></div>
+        <div id="armor-label">ARMOR</div>
+      </div>
+      <div id="weapon-wrap">
+        <div id="wep-name">M4A1</div>
+        <div id="ammo-row">
+          <span id="ammo-mag">30</span>
+          <span class="ammo-div">|</span>
+          <span id="ammo-res">150</span>
+        </div>
+        <div id="reload-bar-wrap"><div id="reload-bar"></div></div>
+        <div id="secondary-name">USP-S</div>
+        <div id="secondary-ammo">12 / 36</div>
+      </div>
+    </div>
+
+    <div id="reload-flash">RELOADING</div>
+    <div id="empty-flash">EMPTY</div>
+    <div id="damage-vignette"></div>
+    <div id="sprint-vignette"></div>
+    <div id="kill-feed"></div>
+    <div id="wave-announce"></div>
+    <div id="compass"><div id="compass-needle"></div></div>
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="120" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <div id="menu">
+    <div id="menu-inner">
+      <div id="title">WEBSTRIKE<span>Ω</span></div>
+      <div id="subtitle">TACTICAL COMBAT ARENA</div>
+      <button id="play-btn" onclick="GAME.start()">ENTER COMBAT</button>
+      <div id="controls">
+        <div class="ctrl"><span>WASD</span><span>Move</span></div>
+        <div class="ctrl"><span>MOUSE</span><span>Aim</span></div>
+        <div class="ctrl"><span>LMB</span><span>Fire</span></div>
+        <div class="ctrl"><span>RMB</span><span>ADS</span></div>
+        <div class="ctrl"><span>R</span><span>Reload</span></div>
+        <div class="ctrl"><span>SHIFT</span><span>Sprint</span></div>
+        <div class="ctrl"><span>CTRL</span><span>Crouch</span></div>
+        <div class="ctrl"><span>SPACE</span><span>Jump</span></div>
+        <div class="ctrl"><span>1 / 2</span><span>Switch Weapon</span></div>
+        <div class="ctrl"><span>ESC</span><span>Pause</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Death -->
+  <div id="death-screen" class="overlay hidden">
+    <div id="death-title">YOU DIED</div>
+    <div id="death-sub">Respawning in <span id="respawn-count">3</span>s</div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause-screen" class="overlay hidden">
+    <div id="pause-title">PAUSED</div>
+    <div id="pause-sub">Click to resume</div>
+  </div>
+
+  <!-- Wave Banner -->
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
